@@ -696,7 +696,6 @@ out_init_fail:
 	kfree(ucr->rsp_buf);
 	ucr->rsp_buf = NULL;
 out_free_cmd_buf:
-	cancel_delayed_work_sync(&ucr->cd_work);
 	kfree(ucr->cmd_buf);
 	ucr->cmd_buf = NULL;
 	return ret;
@@ -708,6 +707,7 @@ static void rtsx_usb_disconnect(struct usb_interface *intf)
 
 	dev_dbg(&intf->dev, "%s called\n", __func__);
 
+	cancel_delayed_work_sync(&ucr->cd_work);
 	mfd_remove_devices(&intf->dev);
 
 	usb_set_intfdata(ucr->pusb_intf, NULL);
